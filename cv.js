@@ -8,7 +8,7 @@ const E = [
     x: [['Schwerpunkte: Software-Architektur, Backend-Entwicklung und datenbankgestützte Systeme.', 'Focused on software architecture, backend development and database systems.']] },
   { id: 'kit', g: 0, a: 2024.75, b: 2026.25, short: 'KIT', w: '10/2024 – 03/2026', t: ['B.Sc. Informatik', 'B.Sc. Computer Science'], o: 'Karlsruher Institut für Technologie (KIT)', k: ['Java'],
     x: [['Note 1,0 in Programmierung (Java), Rang 5 von 165.', 'Top grade (1.0) in programming (Java), ranked 5th of 165.'], ['Note 1,0 im Proseminar „NVM-based FPGAs“.', 'Top grade (1.0) in the proseminar “NVM-based FPGAs”.']] },
-  { id: 'ovgu', g: 0, a: 2023.67, b: 2024.58, short: 'OVGU', w: '09/2023 – 07/2024', t: ['Abitur am Studienkolleg', 'Abitur at the Studienkolleg (university entrance)'], o: 'Otto-von-Guericke-Universität Magdeburg (OVGU)', k: [],
+  { id: 'ovgu', g: 0, a: 2023.67, b: 2024.58, short: 'Uni Magdeburg', w: '09/2023 – 07/2024', t: ['Abitur am Studienkolleg', 'Abitur at the Studienkolleg (university entrance)'], o: 'Otto-von-Guericke-Universität Magdeburg (OVGU)', k: [],
     x: [['Note 1,0 in Informatik, als Einziger im ganzen Jahr.', 'Top grade (1.0) in computer science, the only one awarded all year.']] },
   { id: 'eifer', g: 1, a: 2024.92, b: 2026, short: 'EIFER', w: '12/2024 – 12/2025', t: ['Studentischer Mitarbeiter, Softwareentwicklung und IT', 'Student assistant, software development and IT'], o: 'EIFER, European Institute for Energy Research (EDF und KIT)', k: ['Python', 'SQL', 'Docker', 'Odoo ERP', 'PowerShell'],
     x: [['Module für das ERP-System Odoo mit Python und XML entwickelt und angepasst', 'Built and adapted modules for the Odoo ERP system in Python and XML'], ['SQL-Abfragen optimiert und die Datenintegrität abgesichert', 'Optimised SQL queries and safeguarded data integrity'], ['Automatisierte Datenpipelines zu REST-APIs in Python gebaut', 'Built automated data pipelines to REST APIs in Python'], ['Entwicklungsumgebungen mit Docker unter WSL containerisiert', 'Containerised development environments with Docker on WSL'], ['IT-Abläufe mit PowerShell und Microsoft Intune/Autopilot automatisiert', 'Automated IT processes with PowerShell and Microsoft Intune/Autopilot']] },
@@ -25,7 +25,7 @@ const two = v => Array.isArray(v) ? `<span lang="de">${v[0]}</span><span lang="e
 const $ = s => document.querySelector(s), X = y => (y - 2023.6) / 6.15 * 100;
 
 $('#gantt').innerHTML = `<div class="yrs">${[2024, 2025, 2026, 2027, 2028, 2029].map(y => `<span style="left:${X(y)}%">${y}</span>`).join('')}</div>` +
-  [...E].sort((p, q) => p.g - q.g || p.a - q.a).map(e => { const w = X(e.b) - X(e.a); return `<div class="bar"><a class="${w < 17 ? 'outr' : ''}" href="#cv-${e.id}" style="--c:${G[e.g][2]};left:${X(e.a)}%;width:${w}%"><span>${e.short}</span></a></div>`; }).join('') +
+  [...E].sort((p, q) => p.g - q.g || p.a - q.a).map(e => { const w = X(e.b) - X(e.a); return `<div class="bar"><a class="${w < 14 ? 'outr' : w < 17 ? 'tight' : ''}" href="#cv-${e.id}" style="--c:${G[e.g][2]};left:${X(e.a)}%;width:${w}%"><span>${e.short}</span></a></div>`; }).join('') +
   `<div class="now" style="left:${X(2026.99)}%"><i>12/2026</i></div>`;
 
 $('#cv').innerHTML = G.map((g, i) => `<div class="grp"><h3>${two(g)}</h3><div>${E.filter(e => e.g === i).map(e =>
