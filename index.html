@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de" data-l="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shlok Kakadia</title>
+<meta name="description" content="Shlok Kakadia: Informatik und Wirtschaftsmathematik, CashFlow, autonomes Rennfahren.">
+<link rel="preload" href="assets/jersey10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">SK</a>
+  <nav>
+    <a href="#cashflow">CashFlow</a>
+    <a href="#racing"><span lang="de">Rennlinie</span><span lang="en">Racing line</span></a>
+    <a href="#lebenslauf"><span lang="de">Lebenslauf</span><span lang="en">CV</span></a>
+    <a href="#contact"><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
+  </nav>
+  <button id="lang" type="button"><span lang="de">English</span><span lang="en">Deutsch</span></button>
+</header>
+
+<main>
+<section id="top">
+  <canvas id="world" tabindex="0" role="img" aria-label="Pixel race track / Rennstrecke. Pfeiltasten oder WASD zum Fahren, arrow keys or WASD to drive."></canvas>
+  <div class="intro">
+    <h1>Shlok Kakadia</h1>
+    <p lang="de">Ich studiere Informatik und Wirtschaftsmathematik. Ich baue Software für Finanzrisiken und für Rennwagen, die selbst fahren.</p>
+    <p lang="en">I study computer science and business mathematics. I build software for financial risk and for race cars that drive themselves.</p>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Modus / mode">
+        <button id="dv" type="button" aria-pressed="true">Driverless</button><button id="drive" type="button" aria-pressed="false"><span lang="de">Selbst fahren</span><span lang="en">Drive it</span></button>
+      </div>
+      <a class="btn" href="#lebenslauf"><span lang="de">Zum Lebenslauf</span><span lang="en">Skip to the CV</span></a>
+    </div>
+  </div>
+  <div class="hud">
+    <p id="state"></p>
+    <div><b id="lap">0.0</b> <span lang="de">Runde</span><span lang="en">this lap</span></div>
+    <div><b id="best">–</b> <span lang="de">deine beste</span><span lang="en">your best</span></div>
+    <div><b id="auto">–</b> Driverless</div>
+  </div>
+  <div class="tools">
+    <p class="keys" lang="de">Fahr mit Pfeiltasten oder WASD. Ein Gebäude rammen heißt eintreten.</p>
+    <p class="keys" lang="en">Drive with arrow keys or WASD. Crash into a building to go inside.</p>
+    <button class="btn" id="fresh" type="button"><span lang="de">Neue Strecke</span><span lang="en">New track</span></button>
+    <button class="btn" id="reset" type="button"><span lang="de">Auto zurücksetzen</span><span lang="en">Reset car</span></button>
+    <span id="facts"></span>
+  </div>
+  <div class="pads"><button type="button" data-k="left" aria-label="Links / left">◀</button><button type="button" data-k="down" aria-label="Bremse / brake">■</button><button type="button" data-k="right" aria-label="Rechts / right">▶</button></div>
+</section>
+
+<section id="cashflow">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>CashFlow</h2>
+        <p class="lead" lang="de">Mein eigenes Terminal für Märkte, Portfolio und Risiko. Es deckt die USA, Indien und Deutschland ab und läuft lokal auf meinem Mac.</p>
+        <p class="lead" lang="en">My own terminal for markets, portfolio and risk. It covers the US, India and Germany and runs locally on my Mac.</p>
+        <ul lang="de">
+          <li>Value-at-Risk und Expected Shortfall mit historischer Simulation und GARCH, geprüft nach Kupiec und Christoffersen</li>
+          <li>Portfoliooptimierung, Faktorrisikomodell und Stresstests mit echten Krisen</li>
+          <li>Übungsdepot mit Market-, Limit- und Stop-Orders, ohne echtes Geld</li>
+          <li>Vega, eine KI-Assistentin, die mit einem lokalen Sprachmodell antwortet</li>
+        </ul>
+        <ul lang="en">
+          <li>Value at Risk and Expected Shortfall from historical simulation and GARCH, tested with Kupiec and Christoffersen</li>
+          <li>Portfolio optimisation, a factor risk model and stress tests on real crises</li>
+          <li>A practice account with market, limit and stop orders, no real money</li>
+          <li>Vega, an AI assistant that answers with a local language model</li>
+        </ul>
+        <p class="tech">Python, FastAPI, SQLAlchemy, SQLite, React, TypeScript, C++</p>
+      </div>
+      <figure class="finding">
+        <b>15.501</b>
+        <figcaption><span lang="de">Aktien im Backtest. Keine getestete Strategie schlug nach Kosten das einfache Halten derselben Aktien, sobald Glück herausgerechnet war. Das steht genau so in der App.</span><span lang="en">stocks in the backtest. After costs, and once luck was accounted for, no strategy I tested beat simply holding the same shares. The app says exactly that.</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="lab">
+      <div class="labhead">
+        <h3><span lang="de">Bau dir ein Depot und schick es durch die Krisen</span><span lang="en">Build a portfolio and send it through the crises</span></h3>
+        <p lang="de">Zieh den Punkt im Dreieck. Rechts siehst du, was aus 10.000 $ seit Januar 2005 geworden wäre, mit echten Monatsrenditen.</p>
+        <p lang="en">Drag the point in the triangle. On the right is what $10,000 would have become since January 2005, using real monthly returns.</p>
+      </div>
+      <div class="mix">
+        <div class="pickmix">
+          <canvas id="tri" tabindex="0" role="application" aria-label="Mischung wählen / choose the mix, arrow keys"></canvas>
+          <p class="legend"><span lang="de">Schlimmster Fall</span><span lang="en">Worst fall</span> <span id="ddlo"></span><i></i><span id="ddhi"></span></p>
+          <div class="chips" id="presets">
+            <button type="button" data-w="1,0,0"><span lang="de">Nur Aktien</span><span lang="en">All stocks</span></button>
+            <button type="button" data-w=".6,.4,0">60/40</button>
+            <button type="button" data-w="min"><span lang="de">Kleinste Schwankung</span><span lang="en">Lowest swings</span></button>
+            <button type="button" data-w="rp"><span lang="de">Risiko gleich verteilt</span><span lang="en">Equal risk</span></button>
+          </div>
+        </div>
+        <div>
+          <p class="read" id="read"></p>
+          <canvas id="hist" role="img" aria-label="Depotwert seit 2005 / portfolio value since 2005"></canvas>
+        </div>
+      </div>
+      <dl class="figs">
+        <div><dt><span lang="de">Aus 10.000 $ wurden</span><span lang="en">$10,000 became</span></dt><dd id="fEnd"></dd></div>
+        <div><dt><span lang="de">Pro Jahr</span><span lang="en">Per year</span></dt><dd id="fYear"></dd></div>
+        <div><dt><span lang="de">Schlimmster Fall</span><span lang="en">Worst fall</span></dt><dd id="fDD"></dd></div>
+        <div><dt><span lang="de">Mieser Monat (1 von 20)</span><span lang="en">Bad month (1 in 20)</span></dt><dd id="fVar"></dd></div>
+      </dl>
+      <div class="labhead fut">
+        <h3><span lang="de">Und ab heute?</span><span lang="en">And from today?</span></h3>
+        <div class="chips" id="years"><button type="button" data-y="1" aria-pressed="false">1 <span lang="de">Jahr</span><span lang="en">year</span></button><button type="button" data-y="5" aria-pressed="true">5 <span lang="de">Jahre</span><span lang="en">years</span></button><button type="button" data-y="10" aria-pressed="false">10 <span lang="de">Jahre</span><span lang="en">years</span></button><button type="button" id="roll"><span lang="de">Neu würfeln</span><span lang="en">Roll again</span></button></div>
+      </div>
+      <canvas id="mc" role="img" aria-label="400 simulierte Verläufe / 400 simulated paths"></canvas>
+      <p class="res" id="mcres" aria-live="polite"></p>
+      <p class="note" lang="de">Vergangenheit: SPY (US-Aktien), IEF (US-Staatsanleihen, 7 bis 10 Jahre) und GLD (Gold), in Dollar, monatlich zurück auf die Startmischung gebracht, ohne Steuern und Gebühren beim Umschichten. Quelle: Yahoo Finance. Zukunft: simuliert, aus zufällig gezogenen Halbjahren dieser Geschichte zusammengesetzt.</p>
+      <p class="note" lang="en">Past: SPY (US stocks), IEF (US government bonds, 7 to 10 years) and GLD (gold), in dollars, reset to the starting mix every month, before tax and trading costs. Source: Yahoo Finance. Future: simulated by stitching together random half-years from that history.</p>
+    </div>
+
+    <div class="shots">
+      <figure><img src="assets/trade.webp" width="1117" height="780" loading="lazy" alt="CashFlow: Kurschart, Order und wahrscheinliche Spanne"><figcaption><span lang="de">Übungsdepot mit wahrscheinlicher Spanne</span><span lang="en">Practice account with the likely range</span></figcaption></figure>
+      <figure><img src="assets/options.webp" width="1160" height="922" loading="lazy" alt="CashFlow: Volatilitätsfläche aus Optionspreisen"><figcaption><span lang="de">Was Optionspreise über die Zukunft verraten</span><span lang="en">What option prices say about the future</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="racing">
+  <div class="wrap">
+    <h2><span lang="de">Die schnellste Linie ist selten die kürzeste</span><span lang="en">The fastest line is rarely the shortest</span></h2>
+    <p class="lead" lang="de">Bei KA-RaceIng arbeite ich an der Rennlinie für das autonome Auto. Hier ist eine kleine Version davon: Zieh an den Punkten, und der Algorithmus sucht sofort eine neue Linie.</p>
+    <p class="lead" lang="en">At KA-RaceIng I work on the racing line for the autonomous car. Here is a small version of the idea: drag the points and the algorithm finds a new line straight away.</p>
+    <div class="race">
+      <div><canvas id="line" role="img" aria-label="Racing line optimiser"></canvas>
+      <canvas id="curv" role="img" aria-label="Krümmung entlang der Runde / curvature along the lap"></canvas></div>
+      <div class="side">
+        <dl>
+          <div><dt><span lang="de">Mittellinie</span><span lang="en">Centre line</span></dt><dd id="tc">–</dd></div>
+          <div><dt><span lang="de">Rennlinie</span><span lang="en">Racing line</span></dt><dd id="tr">–</dd></div>
+          <div><dt><span lang="de">Krümmung²</span><span lang="en">Curvature²</span></dt><dd id="tk">–</dd></div>
+          <div class="gain"><dt><span lang="de">Gewonnen</span><span lang="en">Gained</span></dt><dd id="tg">–</dd></div>
+        </dl>
+        <label for="grip"><span><span lang="de">Haftung</span><span lang="en">Grip</span> <output id="gripo">1.5 g</output></span><input id="grip" type="range" min="6" max="25" value="15"></label>
+        <label for="width"><span><span lang="de">Streckenbreite</span><span lang="en">Track width</span> <output id="wo">8 m</output></span><input id="width" type="range" min="4" max="12" value="8"></label>
+        <div class="row"><button class="btn" id="rnd" type="button"><span lang="de">Neue Strecke</span><span lang="en">New track</span></button><button class="btn" id="slow" type="button"><span lang="de">Zusehen, wie er sucht</span><span lang="en">Watch it search</span></button></div>
+      </div>
+    </div>
+    <p class="note" lang="de">Vereinfachtes Modell: zufällige B-Spline-Strecke, kleinste quadrierte Krümmung über die ganze Runde, Punktmasse mit Haftungsgrenze. Rot heißt bremsen, Blau heißt Tempo. Das ist nicht der Code des Teams.</p>
+    <p class="note" lang="en">Simplified model: random B-spline track, smallest squared curvature over the whole lap, a point mass with a grip limit. Red is slow, blue is fast. This is not the team's code.</p>
+  </div>
+</section>
+
+<section id="sprint">
+  <div class="wrap">
+    <div class="rec">
+      <b><span lang="de">3,163 s</span><span lang="en">3.163 s</span></b>
+      <div>
+        <h2><span lang="de">75 Meter, niemand am Steuer</span><span lang="en">75 metres, nobody at the wheel</span></h2>
+        <p lang="de">Das ist die schnellste Driverless-Beschleunigung der Formula Student. KA-RaceIng ist sie 2026 in Deutschland gefahren (<a href="https://fs-world.org/statistics">FS World</a>). Halte die Taste und dosier das Gas: zu wenig ist langsam, zu viel dreht die Räder durch.</p>
+        <p lang="en">That is the fastest driverless acceleration in Formula Student, set by KA-RaceIng in Germany in 2026 (<a href="https://fs-world.org/statistics">FS World</a>). Hold the button and meter the throttle: too little is slow, too much spins the wheels.</p>
+      </div>
+    </div>
+    <canvas id="drag" role="img" aria-label="75 m"></canvas>
+    <div class="row go">
+      <button class="btn hot" id="gas" type="button"><span lang="de">Gas halten</span><span lang="en">Hold to go</span></button>
+      <p id="dres" aria-live="polite"></p>
+    </div>
+    <p class="note" lang="de">Vom Rekord ist nur die Zeit bekannt. Das Vergleichsauto beschleunigt deshalb gleichmäßig.</p>
+    <p class="note" lang="en">Only the record's time is public, so the car you race accelerates at a constant rate.</p>
+  </div>
+</section>
+
+<section id="lebenslauf">
+  <div class="wrap">
+    <div class="cvhead"><h2><span lang="de">Lebenslauf</span><span lang="en">CV</span></h2>
+    <button class="btn" id="print" type="button"><span lang="de">Drucken oder als PDF sichern</span><span lang="en">Print or save as PDF</span></button></div>
+    <div id="gantt"></div>
+    <h3><span lang="de">Was ich wo benutzt habe</span><span lang="en">What I used where</span></h3>
+    <div id="skills" class="chips"></div>
+    <div id="cv"></div>
+    <div class="langs">
+      <h3><span lang="de">Sprachen</span><span lang="en">Languages</span></h3>
+      <ul id="tongues"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <canvas id="dawn" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2><span lang="de">Schreib mir</span><span lang="en">Get in touch</span></h2>
+    <div class="row">
+      <a class="btn hot" href="https://www.linkedin.com/in/shlok-kakadia-7b2656298" rel="me noopener">LinkedIn</a>
+      <a class="btn hot" href="https://github.com/OptimalChips" rel="me noopener">GitHub</a>
+      <a class="btn" href="#top"><span lang="de">Noch eine Runde</span><span lang="en">One more lap</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="track.js"></script>
+<script src="market.js"></script>
+<script src="cv.js"></script>
+<script src="world.js"></script>
+<script src="finance.js"></script>
+<script src="racing.js"></script>
+</body>
+</html>
