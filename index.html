@@ -44,7 +44,7 @@
   <div class="tools">
     <p class="keys" lang="de">Fahr mit Pfeiltasten oder WASD. Ein Gebäude rammen heißt eintreten.</p>
     <p class="keys" lang="en">Drive with arrow keys or WASD. Crash into a building to go inside.</p>
-    <button class="btn" id="fresh" type="button"><span lang="de">Neue Strecke</span><span lang="en">New track</span></button>
+    <div class="tracks" id="tracks" role="group" aria-label="Strecke wählen / choose a track"></div>
     <button class="btn" id="reset" type="button"><span lang="de">Auto zurücksetzen</span><span lang="en">Reset car</span></button>
     <span id="facts"></span>
   </div>
@@ -128,9 +128,12 @@
     <h2><span lang="de">Die schnellste Linie ist selten die kürzeste</span><span lang="en">The fastest line is rarely the shortest</span></h2>
     <p class="lead" lang="de">Bei KA-RaceIng arbeite ich an der Rennlinie für das autonome Auto. Hier ist eine kleine Version davon: Zieh an den Punkten, und der Algorithmus sucht sofort eine neue Linie.</p>
     <p class="lead" lang="en">At KA-RaceIng I work on the racing line for the autonomous car. Here is a small version of the idea: drag the points and the algorithm finds a new line straight away.</p>
+    <div id="lab">
+    <div class="tracks" id="tracks2" role="group" aria-label="Strecke wählen / choose a track"></div>
     <div class="race">
       <div><canvas id="line" role="img" aria-label="Racing line optimiser"></canvas>
-      <canvas id="curv" role="img" aria-label="Krümmung entlang der Runde / curvature along the lap"></canvas></div>
+        <p class="key"><span><i class="k1"></i><span lang="de">Krümmung der Mittellinie</span><span lang="en">Curvature of the centre line</span></span><span><i class="k2"></i><span lang="de">Krümmung der Rennlinie</span><span lang="en">Curvature of the racing line</span></span><span><i class="k3"></i><span lang="de">Auto</span><span lang="en">Car</span></span></p>
+        <canvas id="curv" role="img" aria-label="Krümmung entlang der Runde / curvature along the lap"></canvas></div>
       <div class="side">
         <dl>
           <div><dt><span lang="de">Mittellinie</span><span lang="en">Centre line</span></dt><dd id="tc">–</dd></div>
@@ -138,13 +141,27 @@
           <div><dt><span lang="de">Krümmung²</span><span lang="en">Curvature²</span></dt><dd id="tk">–</dd></div>
           <div class="gain"><dt><span lang="de">Gewonnen</span><span lang="en">Gained</span></dt><dd id="tg">–</dd></div>
         </dl>
-        <label for="grip"><span><span lang="de">Haftung</span><span lang="en">Grip</span> <output id="gripo">1.5 g</output></span><input id="grip" type="range" min="6" max="25" value="15"></label>
-        <label for="width"><span><span lang="de">Streckenbreite</span><span lang="en">Track width</span> <output id="wo">8 m</output></span><input id="width" type="range" min="4" max="12" value="8"></label>
-        <div class="row"><button class="btn" id="rnd" type="button"><span lang="de">Neue Strecke</span><span lang="en">New track</span></button><button class="btn" id="slow" type="button"><span lang="de">Zusehen, wie er sucht</span><span lang="en">Watch it search</span></button></div>
+        <label for="grip"><span><span lang="de">Haftung</span><span lang="en">Grip</span> <output id="gripo"></output></span><input id="grip" type="range" min="6" max="25" value="15"></label>
+        <label for="aero"><span><span lang="de">Abtrieb</span><span lang="en">Downforce</span> <output id="aeroo"></output></span><input id="aero" type="range" min="0" max="100" value="50"></label>
+        <label for="width"><span><span lang="de">Streckenbreite</span><span lang="en">Track width</span> <output id="wo"></output></span><input id="width" type="range" min="3" max="16" step=".5" value="8"></label>
+        <button class="btn" id="slow" type="button"><span lang="de">Zusehen, wie er sucht</span><span lang="en">Watch it search</span></button>
       </div>
     </div>
-    <p class="note" lang="de">Vereinfachtes Modell: zufällige B-Spline-Strecke, kleinste quadrierte Krümmung über die ganze Runde, Punktmasse mit Haftungsgrenze. Rot heißt bremsen, Blau heißt Tempo. Das ist nicht der Code des Teams.</p>
-    <p class="note" lang="en">Simplified model: random B-spline track, smallest squared curvature over the whole lap, a point mass with a grip limit. Red is slow, blue is fast. This is not the team's code.</p>
+    <div class="ggv">
+      <canvas id="ggv" role="img" aria-label="GGV-Diagramm / GGV diagram"></canvas>
+      <div>
+        <h3><span lang="de">Was das Auto gerade kann: das GGV-Diagramm</span><span lang="en">What the car can do right now: the GGV diagram</span></h3>
+        <p lang="de">Jeder Ring gehört zu einem Tempo, unten langsam, oben schnell. Er zeigt, wie stark das Auto gleichzeitig lenken, bremsen und beschleunigen kann. Abtrieb macht die Ringe oben breiter, die Motorleistung drückt sie beim Gasgeben ein.</p>
+        <p lang="en">Each ring belongs to one speed, slow at the bottom, fast at the top. It shows how hard the car can turn, brake and accelerate at the same time. Downforce widens the rings at the top, and limited engine power dents them under throttle.</p>
+        <p lang="de">Gelb ist die Runde von oben, Rot das Auto in diesem Moment. Je näher am Rand, desto besser nutzt es seine Reifen. Zieh, um zu drehen.</p>
+        <p lang="en">Yellow is the lap above, red is the car at this moment. The closer to the edge, the better it uses its tyres. Drag to turn it.</p>
+        <dl class="live"><div><dt><span lang="de">Quer</span><span lang="en">Sideways</span></dt><dd id="gy"></dd></div><div><dt><span lang="de">Längs</span><span lang="en">Forwards</span></dt><dd id="gx"></dd></div><div><dt><span lang="de">Tempo</span><span lang="en">Speed</span></dt><dd id="gv"></dd></div></dl>
+      </div>
+    </div>
+    </div>
+    <p class="note" lang="de">Vereinfachtes Modell: kleinste quadrierte Krümmung über die ganze Runde, ein Massepunkt mit Haftung, Abtrieb und 80 kW auf 280 kg. Rot ist langsam, Blau ist schnell. Lange Strecken sind breiter gezeichnet als in echt. Das ist nicht der Code des Teams.</p>
+    <p class="note" lang="en">Simplified model: smallest squared curvature over the whole lap, a point mass with grip, downforce and 80 kW for 280 kg. Red is slow, blue is fast. Long circuits are drawn wider than they are. This is not the team's code.</p>
+    <p class="note"><span lang="de">Streckendaten:</span><span lang="en">Track data:</span> <a href="https://github.com/PacSim/pacsim">PacSim</a> (MIT), <a href="https://github.com/TUMFTM/racetrack-database">TUMFTM racetrack-database</a> (LGPL-3.0), © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). <a href="assets/LICENSES.txt"><span lang="de">Lizenzen</span><span lang="en">Licences</span></a></p>
   </div>
 </section>
 
@@ -173,8 +190,23 @@
     <div class="cvhead"><h2><span lang="de">Lebenslauf</span><span lang="en">CV</span></h2>
     <button class="btn" id="print" type="button"><span lang="de">Drucken oder als PDF sichern</span><span lang="en">Print or save as PDF</span></button></div>
     <div id="gantt"></div>
-    <h3><span lang="de">Was ich wo benutzt habe</span><span lang="en">What I used where</span></h3>
-    <div id="skills" class="chips"></div>
+    <div id="skillbox">
+      <h3><span lang="de">Was ich wo benutzt habe</span><span lang="en">What I used where</span></h3>
+      <p class="sub" lang="de">Wähl mehrere Fähigkeiten aus und sieh, in welchen Projekten sie zusammenkommen.</p>
+      <p class="sub" lang="en">Pick several skills and see which projects they come together in.</p>
+      <div class="skgrid">
+        <div id="skills"></div>
+        <div class="skside">
+          <div class="skbar">
+            <div class="chips"><button type="button" id="skany"><span lang="de">Mindestens eine</span><span lang="en">Any of them</span></button><button type="button" id="skall"><span lang="de">Alle zusammen</span><span lang="en">All together</span></button></div>
+            <button type="button" class="btn" id="skreset"><span lang="de">Zurücksetzen</span><span lang="en">Reset</span></button>
+          </div>
+          <div id="venn"></div>
+          <div id="skillout"><h4 id="skhead" aria-live="polite"></h4><ul id="sklist"></ul>
+          <div class="chips"><button type="button" id="skonly"><span lang="de">Lebenslauf unten danach filtern</span><span lang="en">Filter the CV below to these</span></button></div></div>
+        </div>
+      </div>
+    </div>
     <div id="cv"></div>
     <div class="langs">
       <h3><span lang="de">Sprachen</span><span lang="en">Languages</span></h3>
@@ -196,9 +228,11 @@
 </section>
 </main>
 <canvas id="fx" aria-hidden="true"></canvas>
+<script src="tracks.js"></script>
 <script src="track.js"></script>
 <script src="market.js"></script>
 <script src="cv.js"></script>
+<script src="skills.js"></script>
 <script src="world.js"></script>
 <script src="finance.js"></script>
 <script src="racing.js"></script>

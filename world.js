@@ -2,12 +2,12 @@
 // Driverless mode: standing still, the car scans the cones of the whole track and works out the
 // minimum-curvature line. Only then does it launch, and it drives that line from the first metre.
 {
-const W = 1500, H = 900, HALF = 15, N = 1176, GAP = 7, K = N / GAP;
+const W = 1500, H = 900, N = 1176, GAP = 7, K = N / GAP;
 const cv = document.getElementById('world'), c = cv.getContext('2d'), top = document.getElementById('top'), $ = id => document.getElementById(id);
 const bg = document.createElement('canvas'); bg.width = W; bg.height = H; const g = bg.getContext('2d');
 const R = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x | 0, y | 0, w | 0, h | 0); };
 const field = new Float32Array(W * H), idx = new Uint16Array(W * H), windows = [];
-let mid, nor, sol, pace, cones, seed = 0;
+let HALF = 15, mid, nor, sol, pace, cones, seed = 0, layout = -1;
 
 const B = [
   { id: 'cashflow', w: 44, h: 92, col: '#2c6fd6', name: ['CashFlow', 'CashFlow'], kind: 'tower' },
@@ -37,9 +37,11 @@ function placeBuildings(rnd) {
   return true;
 }
 
-function build(s) {
-  seed = s; const rnd = random(s);
-  mid = Track.pick(rnd, { cols: 7, rows: 4, cells: 15, gap: 92, x: 152, y: 145 }, N, 19);
+const BOX = { x: 155, y: 145, w: 1190, h: 640 };
+// i picks a stored layout, -1 a random one from seed s.
+function build(i, s) {
+  layout = i; seed = s; const rnd = random(s), t = TRACKS[i]; HALF = t ? Math.max(10, t.half) : 15;
+  mid = t ? Track.spline(Track.frame(Track.layout(t), BOX), N) : Track.random(rnd, { ...BOX, half: HALF }, N);
   nor = Track.normals(mid); sol = Track.best(mid, HALF - 4);
   const car = { grip: 190, accel: 75, brake: 130, vmax: 170 }; pace = Track.speeds(sol.line, car);
   cones = Array.from({ length: K }, (_, k) => [-1, 1].map(s => [mid[k * GAP][0] + nor[k * GAP][0] * (HALF + 1) * s, mid[k * GAP][1] + nor[k * GAP][1] * (HALF + 1) * s]));
@@ -50,7 +52,7 @@ for (let i = 0; i < N; i++) for (let s = 0; s < 1; s += .34) {
     const d = Math.hypot(x - px, y - py), k = y * W + x; if (d < field[k]) { field[k] = d; idx[k] = i; }
   }
 }
-  if (!placeBuildings(rnd)) return build(s + 1);
+  if (!placeBuildings(rnd)) return build(i, s + 1);
 {
   const im = g.createImageData(W, H), hex = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
   const grass = ['#16305a', '#183663', '#1b3c6b'].map(hex), road = ['#2b3266', '#2e366d', '#333b75'].map(hex), red = hex('#ff5540'), white = hex('#f3f5ff'), edge = hex('#d5dcff'), sand = hex('#3a4a86');
@@ -85,7 +87,7 @@ const house = b => {
   if (b.kind === 'board') {
     R('#39427e', x + 6, b.y - 14, 4, 14); R('#39427e', x + w - 10, b.y - 14, 4, 14); R('#5663ad', x, y, w, h - 12); R('#090d28', x + 3, y + 3, w - 6, h - 18);
     for (let i = 0; i < w; i += 4) R(i / 4 % 2 ? '#f3f5ff' : '#ff5540', x + i, b.y - 14, 4, 3);
-    g.font = '20px Jersey, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffd98a'; g.fillText('3.163', b.x, y + h / 2 - 5); return;
+    g.font = '20px Jersey, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffd98a'; ink(g, '3.163', b.x, y + h / 2 - 5); return;
   }
   if (b.kind === 'mast') {
     R('#39427e', x, b.y - 12, w, 12); R('#5663ad', x, b.y - 14, w, 3); R('#ffd98a', b.x - 3, b.y - 8, 6, 8);
@@ -133,19 +135,20 @@ const sec = v => v.toFixed(1).replace('.', say(',', '.')) + ' s';
 const show = () => { $('best').textContent = best ? sec(best) : '–'; $('auto').textContent = dv ? sec(dv) : '≈ ' + sec(pace.time); };
 const put = i => { const line = manual ? mid : sol.line; const p = line[i], q = line[(i + 1) % N]; car.x = p[0]; car.y = p[1]; car.a = Math.atan2(q[1] - p[1], q[0] - p[0]); car.v = 0; car.s = i; lap = 0; clean = false; gate = Math.floor(i / N * 4); };
 const reset = () => { goal = null; put(near(car.x, car.y)[0]); };
-function newTrack(s) {
-  build(s); skid = []; best = dv = null; try { best = +localStorage['best' + s] || null; } catch {}
+function newTrack(i, s = 11) {
+  build(i, s); skid = []; best = dv = null; try { best = layout < 0 ? null : +localStorage[store()] || null; } catch {}
   put((tower.at + N - 40) % N); cam.x = car.x; cam.y = car.y; rescan(); show();
   $('facts').textContent = corners();
 }
-const corners = () => Track.corners(mid, .014) + ' ' + say('Kurven', 'corners');
+const store = () => 'best-' + (layout < 0 ? 'x' : TRACKS[layout].id);
+const corners = () => Track.corners(mid, .008) + ' ' + say('Kurven', 'corners');
 const size = () => { const r = cv.getBoundingClientRect(), z = Math.max(2, Math.round(Math.max(r.width / 480, r.height / 340))); vw = Math.ceil(r.width / z); vh = Math.ceil(r.height / z); cv.width = vw; cv.height = vh; };
 new ResizeObserver(size).observe(cv); size();
 
 const setManual = on => { manual = on; goal = null; top.classList.toggle('manual', on); $('drive').setAttribute('aria-pressed', on); $('dv').setAttribute('aria-pressed', !on); reset(); if (on) cv.focus({ preventScroll: true }); };
 $('drive').onclick = () => setManual(true); $('dv').onclick = () => { setManual(false); rescan(); };
 $('reset').onclick = () => { reset(); if (manual) cv.focus({ preventScroll: true }); };
-$('fresh').onclick = () => { newTrack(1 + Math.random() * 1e9 | 0); if (manual) cv.focus({ preventScroll: true }); };
+const mark = trackPicker($('tracks'), i => { newTrack(i, 1 + Math.random() * 1e9 | 0); if (manual) cv.focus({ preventScroll: true }); });
 const names = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
 // Keys drive only from the canvas, or once driving, so arrow keys still scroll the page elsewhere.
 addEventListener('keydown', e => {
@@ -180,7 +183,7 @@ function drive(dt) {
   if (nx < 8 || ny < 8 || nx > W - 8 || ny > H - 8) car.v *= -.3; else { car.x = nx; car.y = ny; }
   // A lap counts only when the four quarters were passed in order.
   lap += dt; const q = Math.floor(i / N * 4);
-  if (q === (gate + 1) % 4 && !off) { gate = q; if (q === 0) { if (clean && (!best || lap < best)) { best = lap; try { if (seed === FIRST) localStorage['best' + seed] = best; } catch {} show(); } clean = true; lap = 0; } }
+  if (q === (gate + 1) % 4 && !off) { gate = q; if (q === 0) { if (clean && (!best || lap < best)) { best = lap; try { if (layout >= 0) localStorage[store()] = best; } catch {} show(); } clean = true; lap = 0; } }
 }
 
 function driverless(dt) {
@@ -207,11 +210,11 @@ function sign(b, t) {
   const hot = b === seenAt || b === hover || b === goal, s = b.name[L() === 'de' ? 0 : 1]; c.font = '20px Jersey, monospace';
   const w = Math.ceil(c.measureText(s).width) + 12, x = Math.round(b.x - cam.l - w / 2), y = Math.round(b.y - b.h - cam.t - 26 - (b.kind === 'tower' ? 8 : 0) + (hot ? Math.round(Math.sin(t * 7)) : 0));
   c.fillStyle = hot ? '#fff' : '#090d28'; c.fillRect(x, y + 1, w, 16); c.fillRect(x + 1, y, w - 2, 18); c.fillRect(b.x - cam.l - 2 | 0, y + 18, 4, 2);
-  c.fillStyle = hot ? '#090d28' : '#fff'; c.textBaseline = 'middle'; c.fillText(s, x + 6, y + 9);
+  c.fillStyle = hot ? '#090d28' : '#fff'; c.textBaseline = 'middle'; ink(c, s, x + 6, y + 9);
 }
 // The car's own map, large while it scans.
 function scanMap(wide, reach) {
-  const w = Math.round(wide ? Math.min(vw * .48, 250) : vw - 16), h = Math.round(w * .56), x = wide ? vw - w - 10 : 8, y = wide ? 26 : Math.round(vh * .46);
+  const w = Math.round(wide ? Math.min(vw * .48, 250) : vw - 16), h = Math.round(w * (wide ? .56 : .45)), x = wide ? vw - w - 10 : 8, y = wide ? 26 : Math.round(vh * .435);
   const px = mid.map(p => p[0]), py = mid.map(p => p[1]), l = Math.min(...px), r = Math.max(...px), o = Math.min(...py), u = Math.max(...py), k = Math.min((w - 24) / (r - l), (h - 24) / (u - o)), ox = x + (w - (r - l) * k) / 2 - l * k, oy = y + (h - (u - o) * k) / 2 - o * k;
   c.fillStyle = '#5fe0ff'; c.fillRect(x - 1, y - 1, w + 2, h + 2); c.fillStyle = '#090d28'; c.fillRect(x, y, w, h);
   c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
@@ -265,9 +268,8 @@ function paint(t, dt) {
   const s = sec(lap), m = manual ? say('Du fährst', 'You are driving') : goal ? goal.name[L() === 'de' ? 0 : 1] : !scanning ? say('Fährt die Rennlinie', 'Driving the racing line') : scan.t < SCAN ? say('Steht und scannt, ', 'Standing still, scanning, ') + Math.floor(scan.dist.flat().filter(d => d <= reach).length / K * 50) + ' %' : scan.t < SCAN + PLAN ? say('Berechnet die Rennlinie', 'Working out the racing line') : say('Los', 'Go');
   if (s + m !== last) { last = s + m; $('lap').textContent = s; $('state').textContent = m; }
 }
-const FIRST = 11;
 document.fonts.load('20px Jersey').catch(() => {}).finally(() => {
-  newTrack(FIRST); addEventListener('lang', () => { show(); $('facts').textContent = corners(); });
+  newTrack(0); mark(0); addEventListener('lang', () => { show(); $('facts').textContent = corners(); });
   loop(cv, (dt, t) => { if (!iris) { if (manual) drive(dt); else if (goal) ride(dt); else if (!calm) driverless(dt); } paint(calm ? 0 : t, dt); });
 });
 }

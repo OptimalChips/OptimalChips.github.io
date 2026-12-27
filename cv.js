@@ -1,26 +1,28 @@
 // Lebenslauf: one list feeds the timeline, the skill filter and the text below.
+const CV = {};
 {
 const G = [['Ausbildung', 'Education', '#1d49d8'], ['Beruf', 'Work', '#141a42'], ['Projekte und Teams', 'Projects and teams', '#c23420']];
 const E = [
-  { id: 'uni-a', g: 0, a: 2026.75, b: 2029.75, short: 'Universität Augsburg', w: '10/2026 – 09/2029', t: ['B.Sc. Wirtschaftsmathematik', 'B.Sc. Business Mathematics'], o: 'Universität Augsburg', k: [],
+  { id: 'uni-a', g: 0, a: 2026.75, b: 2029.75, short: 'Universität Augsburg', w: '10/2026 – 09/2029', t: ['B.Sc. Wirtschaftsmathematik', 'B.Sc. Business Mathematics'], o: 'Universität Augsburg',
     x: [['Zweitstudium parallel zur Informatik. Schwerpunkte: Finanzmathematik, Stochastik und quantitatives Risikocontrolling.', 'Second degree alongside computer science, focused on financial mathematics, probability and quantitative risk control.']] },
-  { id: 'hka', g: 0, a: 2026.17, b: 2028.67, short: 'HKA', w: '03/2026 – 08/2028', t: ['B.Sc. Informatik', 'B.Sc. Computer Science'], o: 'Hochschule Karlsruhe (HKA)', k: ['SQL'],
+  { id: 'hka', g: 0, a: 2026.17, b: 2028.67, short: 'HKA', w: '03/2026 – 08/2028', t: ['B.Sc. Informatik', 'B.Sc. Computer Science'], o: 'Hochschule Karlsruhe (HKA)',
     x: [['Schwerpunkte: Software-Architektur, Backend-Entwicklung und datenbankgestützte Systeme.', 'Focused on software architecture, backend development and database systems.']] },
-  { id: 'kit', g: 0, a: 2024.75, b: 2026.25, short: 'KIT', w: '10/2024 – 03/2026', t: ['B.Sc. Informatik', 'B.Sc. Computer Science'], o: 'Karlsruher Institut für Technologie (KIT)', k: ['Java'],
+  { id: 'kit', g: 0, a: 2024.75, b: 2026.25, short: 'KIT', w: '10/2024 – 03/2026', t: ['B.Sc. Informatik', 'B.Sc. Computer Science'], o: 'Karlsruher Institut für Technologie (KIT)',
     x: [['Note 1,0 in Programmierung (Java), Rang 5 von 165.', 'Top grade (1.0) in programming (Java), ranked 5th of 165.'], ['Note 1,0 im Proseminar „NVM-based FPGAs“.', 'Top grade (1.0) in the proseminar “NVM-based FPGAs”.']] },
-  { id: 'ovgu', g: 0, a: 2023.67, b: 2024.58, short: 'Uni Magdeburg', w: '09/2023 – 07/2024', t: ['Abitur am Studienkolleg', 'Abitur at the Studienkolleg (university entrance)'], o: 'Otto-von-Guericke-Universität Magdeburg (OVGU)', k: [],
+  { id: 'ovgu', g: 0, a: 2023.67, b: 2024.58, short: 'Uni Magdeburg', w: '09/2023 – 07/2024', t: ['Abitur am Studienkolleg', 'Abitur at the Studienkolleg (university entrance)'], o: 'Otto-von-Guericke-Universität Magdeburg (OVGU)',
     x: [['Note 1,0 in Informatik, als Einziger im ganzen Jahr.', 'Top grade (1.0) in computer science, the only one awarded all year.']] },
-  { id: 'eifer', g: 1, a: 2024.92, b: 2026, short: 'EIFER', w: '12/2024 – 12/2025', t: ['Studentischer Mitarbeiter, Softwareentwicklung und IT', 'Student assistant, software development and IT'], o: 'EIFER, European Institute for Energy Research (EDF und KIT)', k: ['Python', 'SQL', 'Docker', 'Odoo ERP', 'PowerShell'],
+  { id: 'eifer', g: 1, a: 2024.92, b: 2026, short: 'EIFER', w: '12/2024 – 12/2025', t: ['Studentischer Mitarbeiter, Softwareentwicklung und IT', 'Student assistant, software development and IT'], o: 'EIFER, European Institute for Energy Research (EDF und KIT)',
     x: [['Module für das ERP-System Odoo mit Python und XML entwickelt und angepasst', 'Built and adapted modules for the Odoo ERP system in Python and XML'], ['SQL-Abfragen optimiert und die Datenintegrität abgesichert', 'Optimised SQL queries and safeguarded data integrity'], ['Automatisierte Datenpipelines zu REST-APIs in Python gebaut', 'Built automated data pipelines to REST APIs in Python'], ['Entwicklungsumgebungen mit Docker unter WSL containerisiert', 'Containerised development environments with Docker on WSL'], ['IT-Abläufe mit PowerShell und Microsoft Intune/Autopilot automatisiert', 'Automated IT processes with PowerShell and Microsoft Intune/Autopilot']] },
-  { id: 'cf', g: 2, a: 2026.92, b: 2027.02, short: 'CashFlow', w: ['12/2026 – heute', '12/2026 – today'], t: ['CashFlow, Plattform für Portfolio- und Risikoanalyse', 'CashFlow, portfolio and risk analysis platform'], o: ['Eigenes Projekt', 'Own project'], k: ['Python', 'C++', 'SQL', 'FastAPI', 'Git'],
-    x: [['Datenpipelines für Aktien, ETFs und Fonds aus den USA, Deutschland und Indien', 'Data pipelines for stocks, ETFs and funds from the US, Germany and India'], ['Value-at-Risk, Expected Shortfall, Backtesting und Stresstests', 'Value at Risk, Expected Shortfall, backtesting and stress tests'], ['Portfoliooptimierung, Faktorrisikomodell und Monte-Carlo-Simulationen', 'Portfolio optimisation, factor risk model and Monte Carlo simulations']] },
-  { id: 'app', g: 2, a: 2026.75, b: 2027.02, short: 'HKA App', w: ['10/2026 – heute', '10/2026 – today'], t: ['Software Backend Engineer, HKA App', 'Software backend engineer, HKA App'], o: 'Hochschule Karlsruhe (HKA)', k: ['SQL'],
+  { id: 'cf', g: 2, a: 2026.92, b: 2027.02, short: 'CashFlow', w: ['12/2026 – heute', '12/2026 – today'], t: ['CashFlow, Plattform für Portfolio- und Risikoanalyse', 'CashFlow, portfolio and risk analysis platform'], o: ['Eigenes Projekt', 'Own project'],
+    x: [['Datenpipelines für Aktien, ETFs und Fonds aus den USA, Deutschland und Indien', 'Data pipelines for stocks, ETFs and funds from the US, Germany and India'], ['Value-at-Risk, Expected Shortfall und Stresstests anhand historischer Krisen', 'Value at Risk, Expected Shortfall and stress tests based on historical crises'], ['Faktormodell in Anlehnung an Barra USE4, getestet an 184 Aktien aus S&amp;P 100, Nifty 50 und DAX 40 ab 2010', 'Factor model after Barra USE4, tested on 184 stocks from the S&amp;P 100, Nifty 50 and DAX 40 since 2010'], ['Backtests mit Transaktionskosten und Signifikanztests, z. B. statistische Arbitrage', 'Backtests with trading costs and significance tests, such as statistical arbitrage'], ['Optionspreise: Volatilitätsflächen (SVI), implizite Wahrscheinlichkeiten und Strategien', 'Option prices: volatility surfaces (SVI), implied probabilities and strategies'], ['Portfoliooptimierung (Minimum-Varianz, Risk Parity) und Monte-Carlo-Simulationen', 'Portfolio optimisation (minimum variance, risk parity) and Monte Carlo simulations']] },
+  { id: 'app', g: 2, a: 2026.75, b: 2027.02, short: 'HKA App', w: ['10/2026 – heute', '10/2026 – today'], t: ['Software Backend Engineer, HKA App', 'Software backend engineer, HKA App'], o: 'Hochschule Karlsruhe (HKA)',
     x: [['Backend-Dienste und Schnittstellen für Studierende entwickelt und gewartet', 'Develop and maintain backend services and interfaces for students'], ['Relationale Datenbankabfragen entworfen und optimiert, APIs angebunden', 'Design and optimise relational database queries, connect APIs'], ['Automatisierte Tests und Stabilität unter hoher Last', 'Automated tests and stability under high load']] },
-  { id: 'kar', g: 2, a: 2026.67, b: 2027.67, short: 'KA-RaceIng', w: '09/2026 – 08/2027', t: ['Autonomous Systems Engineer, Rennlinie und Trajektorien', 'Autonomous systems engineer, racing line and trajectories'], o: 'KA-RaceIng e.V. (KIT)', k: ['C++'],
+  { id: 'kar', g: 2, a: 2026.67, b: 2027.67, short: 'KA-RaceIng', w: '09/2026 – 08/2027', t: ['Autonomous Systems Engineer, Rennlinie und Trajektorien', 'Autonomous systems engineer, racing line and trajectories'], o: 'KA-RaceIng e.V. (KIT)',
     x: [['Mathematisches Modell der optimalen Rennlinie für das autonome Rennfahrzeug', 'Mathematical model of the optimal racing line for the autonomous race car'], ['B-Splines und nichtlineare Optimierung in C++', 'B-splines and nonlinear optimisation in C++'], ['Integration und Beschleunigung von Algorithmen für Echtzeitdaten', 'Integration and tuning of algorithms for real-time data']] },
-  { id: 'hs', g: 2, a: 2026.17, b: 2026.67, short: 'Highspeed Karlsruhe', w: '03/2026 – 08/2026', t: ['Autonomous Systems Engineer', 'Autonomous systems engineer'], o: 'Highspeed Karlsruhe (Formula Student)', k: ['ROS 2'],
+  { id: 'hs', g: 2, a: 2026.17, b: 2026.67, short: 'Highspeed Karlsruhe', w: '03/2026 – 08/2026', t: ['Autonomous Systems Engineer', 'Autonomous systems engineer'], o: 'Highspeed Karlsruhe (Formula Student)',
     x: [['Softwarestack für autonomes Fahren auf Basis von ROS 2 (Formula Student Driverless)', 'Software stack for autonomous driving based on ROS 2 (Formula Student Driverless)'], ['Zustandsmaschine zur Koordination des Systems (Supervisor Node und MCU)', 'State machine that coordinates the system (supervisor node and MCU)'], ['LiDAR-Sensoren zur Umfeldwahrnehmung integriert', 'Integrated LiDAR sensors for perception']] }
 ];
+CV.E = E;
 const two = v => Array.isArray(v) ? `<span lang="de">${v[0]}</span><span lang="en">${v[1]}</span>` : v;
 const $ = s => document.querySelector(s), X = y => (y - 2023.6) / 6.15 * 100;
 
@@ -29,18 +31,8 @@ $('#gantt').innerHTML = `<div class="yrs">${[2024, 2025, 2026, 2027, 2028, 2029]
   `<div class="now" style="left:${X(2026.99)}%"><i>12/2026</i></div>`;
 
 $('#cv').innerHTML = G.map((g, i) => `<div class="grp"><h3>${two(g)}</h3><div>${E.filter(e => e.g === i).map(e =>
-  `<article class="ent" id="cv-${e.id}" data-k="${e.k.join('|')}"><h4>${two(e.t)}</h4><div class="when">${two(e.w)}, ${two(e.o)}</div><ul>${e.x.map(x => `<li>${two(x)}</li>`).join('')}</ul></article>`).join('')}</div></div>`).join('');
+  `<article class="ent" id="cv-${e.id}"><h4>${two(e.t)}</h4><div class="when">${two(e.w)}, ${two(e.o)}</div><ul>${e.x.map(x => `<li>${two(x)}</li>`).join('')}</ul></article>`).join('')}</div></div>`).join('');
 
-const skills = [...new Set(E.flatMap(e => e.k))].map(s => [s, E.filter(e => e.k.includes(s)).length]).sort((a, b) => b[1] - a[1]);
-$('#skills').innerHTML = skills.map(([s]) => `<button type="button" aria-pressed="false">${s}</button>`).join('');
-$('#skills').onclick = ev => {
-  const b = ev.target.closest('button'); if (!b) return;
-  const on = b.getAttribute('aria-pressed') !== 'true';
-  for (const o of $('#skills').children) o.setAttribute('aria-pressed', o === b && on);
-  $('#cv').classList.toggle('pick', on);
-  for (const e of document.querySelectorAll('.ent')) e.classList.toggle('hit', e.dataset.k.split('|').includes(b.textContent));
-};
-$('#gantt').addEventListener('click', () => { $('#cv').classList.remove('pick'); for (const o of $('#skills').children) o.setAttribute('aria-pressed', false); });
 // Languages: a click throws a handful of pixel things out of the button.
 const T = [
   ['Deutsch', 'German', 'C1', 'Servus!', 'hop', ['.bbb.bbb.', 'b...b...b', 'b..bbb..b', '.bb.w.bb.', '.b.bbb.b.', '..bw.wb..', '...bbb...'], { b: '#b5651d', w: '#fff3d6' }],
