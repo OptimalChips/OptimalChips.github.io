@@ -110,6 +110,12 @@ dd{margin:0;font-size:36px;font-variant-numeric:tabular-nums}
 .gain dd{color:var(--sky);font-size:54px;line-height:1.1}
 .note{margin-top:22px;color:var(--dim);font-size:16px;max-width:48em}
 
+#ml{background:var(--deep);padding:110px 0}#ml h2{max-width:14em}#ml .tracks{margin-top:36px;flex-wrap:wrap}#ml .tracks button{background:var(--asphalt)}#ml .tracks button[aria-pressed=true]{background:var(--sky)}#ml .tracks .ok{box-shadow:inset 0 -6px #3fd08a}
+.hint{margin-top:10px;color:var(--dim);font-size:16px}.class{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;margin:24px 0 18px}
+#school,#brain{width:100%;height:440px;background:#16234f}#learn .row{margin-top:26px}#ml .live{margin-top:20px}#ml .live div{background:var(--asphalt)}#gens{width:100%;height:110px;background:#16234f}.key .k4{background:var(--sky)}
+.tests{margin-top:96px}.tests h3{max-width:22em}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:32px}.trio b{font:400 52px/1 Jersey,monospace;color:var(--sky)}.trio p{margin-top:14px}
+#hits,.coin,.pair{height:56px}#hits{display:grid;grid-template-columns:repeat(14,14px);gap:6px;align-content:start}#hits i{height:14px;background:#3fd08a}
+.coin{display:flex}.coin i{width:50.5%;height:28px;background:#6a77c9}.coin i+i{width:49.5%;background:var(--kerb)}.pair i{display:block;height:20px;width:100%;background:#6a77c9}.pair i:first-child{width:7.5%;background:var(--kerb);margin-bottom:8px}
 #sprint{background:#33205c;padding:100px 0}
 .rec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center}
 .rec>b{font:400 clamp(110px,17vw,230px)/.72 Jersey,monospace;color:#ffd23c}
@@ -182,18 +188,18 @@ dd{margin:0;font-size:36px;font-variant-numeric:tabular-nums}
 @media(max-width:860px){
  .two,.race,.shots,.grp{grid-template-columns:minmax(0,1fr)}.two{gap:40px}.grp{gap:14px}
  #line{height:380px}
- .skgrid{gap:20px}.skside{position:static;padding:14px}.skgrid,.mix,.rec,.ggv{grid-template-columns:minmax(0,1fr)}.rec{gap:28px}.pickmix{max-width:340px}#hist{height:340px}.figs,#tongues{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .skgrid{gap:20px}.skside{position:static;padding:14px}.skgrid,.mix,.rec,.ggv,.class,.trio{grid-template-columns:minmax(0,1fr)}.rec{gap:28px}.pickmix{max-width:340px}#hist{height:340px}.figs,#tongues{grid-template-columns:repeat(2,minmax(0,1fr))}
  header{padding:0 12px;gap:6px}nav{font-size:21px;gap:0}nav a{padding:10px 7px}#lang{font-size:21px;margin-left:auto}
  .intro{left:16px;right:16px;top:72px}.intro p{font-size:16px;margin:12px 0}
  .hud{left:16px;right:16px;bottom:138px;gap:2px 8px;font-size:13px;padding:8px 12px}.hud b{font-size:24px}.hud p{font-size:15px}
- .tools{left:16px;right:16px;bottom:16px;gap:8px 12px;max-width:none}#ggv{height:380px}.tools p,#facts{display:none}.tools .btn{font-size:20px;padding:2px 10px}
+ .tools{left:16px;right:16px;bottom:16px;gap:8px 12px;max-width:none}#ggv{height:380px}#school{height:220px}#brain{height:360px}.tools p,#facts{display:none}.tools .btn{font-size:20px;padding:2px 10px}
  .seg button,.intro .btn{font-size:20px;padding:4px 9px;white-space:nowrap}
  .btn{font-size:22px;padding:4px 12px}.intro .row{gap:8px;flex-wrap:nowrap}.intro .btn{flex:0 1 auto}
  #cashflow,#racing,#lebenslauf{padding:72px 0}
  .bar a{font-size:14px;padding:0 4px}
  .bar a.tight span{position:absolute;left:100%;padding:0 8px;background:var(--dawn);color:var(--dark)}
 }
-@media(max-width:430px){.logo{display:none}nav{margin:0 auto 0 0}}
+@media(max-width:430px){.logo{display:none}nav{margin:0 auto 0 0;font-size:19px}nav a{padding:10px 6px}#lang{font-size:19px}}
 @media(pointer:coarse){
  .keys{display:none}
  .manual .pads{display:flex}.manual .intro p,.manual .intro .row a{display:none}.manual .hud{bottom:220px}.manual .tools{bottom:98px}
@@ -203,7 +209,7 @@ dd{margin:0;font-size:36px;font-variant-numeric:tabular-nums}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{
- header,#top,#cashflow,#racing,#contact,#gantt,#skillbox,.used,#fx,#sprint,#print,#none{display:none!important}
+ header,#top,#cashflow,#racing,#ml,#contact,#gantt,#skillbox,.used,#fx,#sprint,#print,#none{display:none!important}
  #tongues{grid-template-columns:repeat(4,1fr)}#tongues button{min-height:0;padding:4px 0;box-shadow:none;font-size:12px}#tongues b{font-size:16px}
  #lebenslauf{padding:0;background:#fff}.wrap{max-width:none;padding:0}
  .cvhead h2{font-size:0}.cvhead h2:after{content:"Shlok Kakadia";font-size:30px}

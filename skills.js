@@ -17,6 +17,7 @@ const GROUPS = [
     ['pandas', { cf: ['Kurszeitreihen aus drei Ländern', 'Price series from three countries'] }],
     ['SciPy', { cf: ['Optimierung und Statistik', 'Optimisation and statistics'] }],
     ['scikit-learn', { cf: ['Prognosemodelle mit Walk-forward-Test', 'Forecast models with walk-forward testing'] }],
+    [['Neuronale Netze', 'Neural networks'], { cf: ['Netz für die Volatilität und LSTM, beide auf ungesehenen Daten getestet', 'Volatility network and LSTM, both tested on unseen data'] }],
     ['PyTorch', { cf: ['LSTM-Prognose', 'LSTM forecast'] }],
     [['Lokale Sprachmodelle', 'Local language models'], { cf: ['Vega antwortet über Ollama', 'Vega answers through Ollama'] }],
     [['Datenpipelines', 'Data pipelines'], { cf: ['Aktien, ETFs und Fonds, laufend aktualisiert', 'Stocks, ETFs and funds, kept up to date'], eifer: ['Automatische Synchronisation über REST-APIs', 'Automatic sync over REST APIs'] }]]],

@@ -15,6 +15,7 @@
   <nav>
     <a href="#cashflow">CashFlow</a>
     <a href="#racing"><span lang="de">Rennlinie</span><span lang="en">Racing line</span></a>
+    <a href="#ml">ML</a>
     <a href="#lebenslauf"><span lang="de">Lebenslauf</span><span lang="en">CV</span></a>
     <a href="#contact"><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
   </nav>
@@ -165,6 +166,44 @@
   </div>
 </section>
 
+<section id="ml">
+  <div class="wrap">
+    <h2><span lang="de">Ein neuronales Netz lernt fahren</span><span lang="en">A neural network learns to drive</span></h2>
+    <p class="lead" lang="de">60 Autos starten ohne jede Ahnung. Die besten sechs kommen weiter, der Rest wird durch leicht veränderte Kopien ersetzt. Nach 5 bis 50 Generationen kommt meistens das erste Auto um die Strecke.</p>
+    <p class="lead" lang="en">60 cars start without a clue. The best six go through, and slightly changed copies of them replace the rest. Within 5 to 50 generations, one of them usually makes it round the track.</p>
+    <div class="tracks" id="tracks3" role="group" aria-label="Strecke wählen / choose a track"></div>
+    <p class="hint" lang="de">Grün heißt: Das beste Netz schafft diese Strecke schon, auch wenn es dort nie geübt hat. Wechsle die Strecke, und es lernt dort weiter.</p>
+    <p class="hint" lang="en">Green means the best network can already drive that track, even if it never practised there. Switch tracks and it carries on learning.</p>
+    <div id="learn">
+    <div class="row"><div class="seg" id="pace" role="group" aria-label="Tempo / speed"><button type="button" data-s="0">Pause</button><button type="button" data-s="1">×1</button><button type="button" data-s="2">×5</button><button type="button" data-s="3">Max</button></div>
+      <button class="btn" id="forget" type="button"><span lang="de">Alles vergessen</span><span lang="en">Forget everything</span></button></div>
+    <div class="class">
+      <canvas id="school" role="img" aria-label="Autos lernen fahren / cars learning to drive"></canvas>
+      <div><canvas id="brain" role="img" aria-label="Neuronales Netz des führenden Autos / neural network of the leading car"></canvas>
+        <p class="hint" lang="de">Das Netz des roten Autos. Tippe auf ein Neuron in der Mitte, um es auszuschalten.</p>
+        <p class="hint" lang="en">The red car's network. Tap a neuron in the middle to switch it off.</p></div>
+    </div>
+    <dl class="live"><div><dt>Generation</dt><dd id="ggen">1</dd></div><div><dt><span lang="de">Beste Runde</span><span lang="en">Best lap</span></dt><dd id="gbest">–</dd></div><div><dt><span lang="de">Strecken geschafft</span><span lang="en">Tracks it can drive</span></dt><dd id="gall">–</dd></div></dl>
+    <p class="key"><span><i class="k1"></i><span lang="de">So weit kam das beste Auto</span><span lang="en">How far the best car got</span></span><span><i class="k4"></i><span lang="de">Ganze Runde</span><span lang="en">Full lap</span></span><span><i class="k2"></i><span lang="de">Durchschnitt aller Autos</span><span lang="en">Average of all cars</span></span></p>
+    <canvas id="gens" role="img" aria-label="Fortschritt pro Generation / progress per generation"></canvas>
+    </div>
+
+    <div class="labhead tests"><h3><span lang="de">Und an der Börse? Wie stark ein Kurs schwankt, lässt sich lernen. Wohin er geht, kaum.</span><span lang="en">And on the stock market? How much a price will move can be learned. Which way, hardly.</span></h3>
+      <p lang="de">Drei Ergebnisse aus CashFlow, alle auf Daten getestet, die das Modell beim Training nicht gesehen hat.</p><p lang="en">Three results from CashFlow, all tested on data the model had not seen in training.</p></div>
+    <div class="trio">
+      <div><b><span lang="de">41 von 41</span><span lang="en">41 of 41</span></b><p id="hits" aria-hidden="true"></p>
+        <p lang="de">Zusammen mit meinem Hauptmodell sagt ein neuronales Netz die Schwankung bis zu einer Woche voraus. Der Fehler sinkt bei allen 41 Indizes, Aktien und Fonds, im Schnitt um 4 bis 8 %. Einer von zwei Signifikanztests war knapp zu schwach, deshalb läuft es erst auf Probe.</p>
+        <p lang="en">Combined with my main model, a neural network forecasts volatility up to a week ahead. The error falls for all 41 indices, stocks and funds, by 4 to 8% on average. One of two significance tests just missed the bar, so it is still on trial.</p></div>
+      <div><b><span lang="de">0,50 bis 0,51</span><span lang="en">0.50 to 0.51</span></b><p class="coin" aria-hidden="true"><i></i><i></i></p>
+        <p lang="de">So gut (AUC) sagten Modelle in 132 Durchläufen, ob ein Kurs steigt oder fällt. 0,50 ist ein Münzwurf.</p>
+        <p lang="en">That is how well (AUC) models called whether a price would rise or fall, across 132 runs. 0.50 is a coin flip.</p></div>
+      <div><b><span lang="de">1,1 % im Jahr</span><span lang="en">1.1% a year</span></b><p class="pair" aria-hidden="true"><i></i><i></i></p>
+        <p lang="de">Ein LSTM, das ich nach einem bekannten Paper gebaut habe, gehandelt über 38 ETFs von 2012 bis 2026, nach Kosten. Der S&amp;P 500 schaffte 14,6 %.</p>
+        <p lang="en">An LSTM I rebuilt from a well-known paper, trading 38 ETFs from 2012 to 2026, after costs. The S&amp;P 500 made 14.6%.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="sprint">
   <div class="wrap">
     <div class="rec">
@@ -236,5 +275,6 @@
 <script src="world.js"></script>
 <script src="finance.js"></script>
 <script src="racing.js"></script>
+<script src="learn.js"></script>
 </body>
 </html>
