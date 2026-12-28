@@ -12,7 +12,8 @@
 <body>
 <header>
   <a class="logo" href="#top">SK</a>
-  <nav>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav"><span lang="de">Menü</span><span lang="en">Menu</span></button>
+  <nav id="nav">
     <a href="#cashflow">CashFlow</a>
     <a href="#racing"><span lang="de">Rennlinie</span><span lang="en">Racing line</span></a>
     <a href="#ml">ML</a>
@@ -25,6 +26,7 @@
 <main>
 <section id="top">
   <canvas id="world" tabindex="0" role="img" aria-label="Pixel race track / Rennstrecke. Pfeiltasten oder WASD zum Fahren, arrow keys or WASD to drive."></canvas>
+  <div id="stick"><i><b></b></i><p><span lang="de">Leg den Finger auf und zieh dorthin, wohin das Auto fahren soll. Loslassen bremst.</span><span lang="en">Put a finger down and drag to where the car should go. Let go to brake.</span></p></div>
   <div class="intro">
     <h1>Shlok Kakadia</h1>
     <p lang="de">Ich studiere Informatik und Wirtschaftsmathematik. Ich baue Software für Finanzrisiken und für Rennwagen, die selbst fahren.</p>
@@ -46,10 +48,10 @@
     <p class="keys" lang="de">Fahr mit Pfeiltasten oder WASD. Ein Gebäude rammen heißt eintreten.</p>
     <p class="keys" lang="en">Drive with arrow keys or WASD. Crash into a building to go inside.</p>
     <div class="tracks" id="tracks" role="group" aria-label="Strecke wählen / choose a track"></div>
+    <button class="btn" id="more" type="button" aria-expanded="false" aria-controls="tracks"><span lang="de">Strecke wechseln</span><span lang="en">Change track</span></button>
     <button class="btn" id="reset" type="button"><span lang="de">Auto zurücksetzen</span><span lang="en">Reset car</span></button>
     <span id="facts"></span>
   </div>
-  <div class="pads"><button type="button" data-k="left" aria-label="Links / left">◀</button><button type="button" data-k="down" aria-label="Bremse / brake">■</button><button type="button" data-k="right" aria-label="Rechts / right">▶</button></div>
 </section>
 
 <section id="cashflow">

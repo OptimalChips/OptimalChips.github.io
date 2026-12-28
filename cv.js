@@ -71,6 +71,9 @@ set(l || (navigator.language.startsWith('de') ? 'de' : 'en'));
 $('#lang').onclick = () => set(L() === 'de' ? 'en' : 'de');
 
 const links = [...document.querySelectorAll('nav a')];
+const menu = document.getElementById('menu'), openMenu = on => { document.body.classList.toggle('menu', on); menu.setAttribute('aria-expanded', on); };
+menu.onclick = () => openMenu(!document.body.classList.contains('menu')); links.forEach(l => l.addEventListener('click', () => openMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false); });
 const spy = new IntersectionObserver(es => es.forEach(e => { const a = links.find(a => a.hash === '#' + e.target.id); if (a) a.classList.toggle('cur', e.isIntersecting); }), { rootMargin: '-45% 0px -50%' });
 document.querySelectorAll('main>section').forEach(s => spy.observe(s));
 }

@@ -142,13 +142,15 @@ function newTrack(i, s = 11) {
 }
 const store = () => 'best-' + (layout < 0 ? 'x' : TRACKS[layout].id);
 const corners = () => Track.corners(mid, .008) + ' ' + say('Kurven', 'corners');
-const size = () => { const r = cv.getBoundingClientRect(), z = Math.max(2, Math.round(Math.max(r.width / 480, r.height / 340))); vw = Math.ceil(r.width / z); vh = Math.ceil(r.height / z); cv.width = vw; cv.height = vh; };
-new ResizeObserver(size).observe(cv); size();
+const size = () => { const r = cv.getBoundingClientRect(), z = Math.max(2, Math.round(Math.max(r.width / 480, r.height / 340))); vw = Math.ceil(r.width / z); vh = Math.ceil(r.height / z); cv.width = vw; cv.height = vh;
+  const a = top.querySelector('.intro').getBoundingClientRect().bottom - r.top, b = top.querySelector('.hud').getBoundingClientRect().top - r.top; free = [Math.round(a / z) + 6, Math.round((b - a) / z) - 12]; };
+let free = [0, 0]; // the strip between the introduction and the read-out on a phone
+new ResizeObserver(size).observe(cv); size(); addEventListener('lang', size); document.fonts.ready.then(size);
 
-const setManual = on => { manual = on; goal = null; top.classList.toggle('manual', on); $('drive').setAttribute('aria-pressed', on); $('dv').setAttribute('aria-pressed', !on); reset(); if (on) cv.focus({ preventScroll: true }); };
+const setManual = on => { manual = on; goal = null; lift(); stick.classList.remove('tried'); top.classList.toggle('manual', on); $('drive').setAttribute('aria-pressed', on); $('dv').setAttribute('aria-pressed', !on); reset(); if (on) cv.focus({ preventScroll: true }); };
 $('drive').onclick = () => setManual(true); $('dv').onclick = () => { setManual(false); rescan(); };
 $('reset').onclick = () => { reset(); if (manual) cv.focus({ preventScroll: true }); };
-const mark = trackPicker($('tracks'), i => { newTrack(i, 1 + Math.random() * 1e9 | 0); if (manual) cv.focus({ preventScroll: true }); });
+const mark = trackPicker($('tracks'), i => { newTrack(i, 1 + Math.random() * 1e9 | 0); top.classList.remove('pick'); $('more').setAttribute('aria-expanded', false); if (manual) cv.focus({ preventScroll: true }); });
 const names = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
 // Keys drive only from the canvas, or once driving, so arrow keys still scroll the page elsewhere.
 addEventListener('keydown', e => {
@@ -161,7 +163,15 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => { if (names[e.code]) key[names[e.code]] = false; });
 addEventListener('blur', () => { for (const k in key) key[k] = false; });
-for (const b of document.querySelectorAll('.pads button')) { const f = v => e => { e.preventDefault(); key[b.dataset.k] = v; }; b.onpointerdown = e => { try { b.setPointerCapture(e.pointerId); } catch {} f(true)(e); }; b.onpointerup = b.onpointercancel = f(false); }
+// On a touch screen one finger is a joystick: the car heads where the finger is dragged, and brakes when it lifts.
+const stick = $('stick'), pull = { id: null, x: 0, y: 0, dx: 0, dy: 0 };
+addEventListener('touchstart', () => document.documentElement.classList.add('touch'), { passive: true, capture: true });
+const knob = () => { const l = Math.hypot(pull.dx, pull.dy), f = Math.min(1, 52 / (l || 1)); stick.querySelector('b').style.transform = `translate(${pull.dx * f}px,${pull.dy * f}px)`; };
+const lift = () => { pull.id = null; stick.classList.remove('on'); };
+stick.addEventListener('touchstart', e => { e.preventDefault(); if (pull.id !== null) return; const t = e.changedTouches[0], r = stick.getBoundingClientRect(); Object.assign(pull, { id: t.identifier, x: t.clientX, y: t.clientY, dx: 0, dy: 0 }); const i = stick.querySelector('i'); i.style.left = t.clientX - r.left + 'px'; i.style.top = t.clientY - r.top + 'px'; stick.classList.add('on', 'tried'); knob(); }, { passive: false });
+stick.addEventListener('touchmove', e => { e.preventDefault(); for (const t of e.changedTouches) if (t.identifier === pull.id) { pull.dx = t.clientX - pull.x; pull.dy = t.clientY - pull.y; knob(); } }, { passive: false });
+for (const n of ['touchend', 'touchcancel']) stick.addEventListener(n, e => { for (const t of e.changedTouches) if (t.identifier === pull.id) lift(); });
+$('more').onclick = () => $('more').setAttribute('aria-expanded', top.classList.toggle('pick'));
 // Going into a building: the picture closes around the car, then the page jumps to that section.
 function enter(b) { if (iris) return; for (const k in key) key[k] = false; goal = null; if (calm) { reset(); return $(b.id).scrollIntoView(); } iris = { b, t: 0 }; }
 const at = e => { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * vw + cam.l, y = (e.clientY - r.top) / r.height * vh + cam.t; return B.find(b => Math.abs(x - b.x) < Math.max(b.w / 2, 40) + 4 && y > b.y - b.h - 28 && y < b.y + 8); };
@@ -170,12 +180,13 @@ cv.onclick = e => { const b = at(e); if (!b) return; if (calm || seenAt === b) r
 
 function drive(dt) {
   const [i, d] = near(car.x, car.y), off = d > HALF + 4;
-  const gas = matchMedia('(pointer:coarse)').matches ? !key.down : key.up, vm = off ? 60 : 160;
-  car.v += (gas ? 95 : -45) * dt; if (key.down) car.v -= 170 * dt;
+  const far = pull.id === null ? 0 : Math.hypot(pull.dx, pull.dy), led = far > 10, vm = off ? 60 : led ? 35 + 75 * Math.min(1, far / 60) : 160, gas = key.up || led && car.v < vm;
+  car.v += (gas ? 95 : stick.classList.contains('tried') && !led ? -130 : -45) * dt; if (key.down) car.v -= 170 * dt;
   if (car.v > vm) car.v -= (off ? 260 : 60) * dt;
   car.v = Math.max(key.down ? -28 : 0, Math.min(170, car.v));
   const turn = (key.right ? 1 : 0) - (key.left ? 1 : 0);
   car.a += turn * dt * 3.2 * Math.min(1, Math.abs(car.v) / 45) * Math.sign(car.v || 1) * (1 - car.v / 420);
+  if (led) { const d = Math.atan2(pull.dy, pull.dx) - car.a, e = Math.atan2(Math.sin(d), Math.cos(d)); car.a += Math.max(-1, Math.min(1, e * 3)) * dt * 3.6 * Math.max(.5, Math.min(1, car.v / 45)); }
   if (turn && car.v > 115 && !off) { skid.push([car.x - Math.cos(car.a) * 6, car.y - Math.sin(car.a) * 6]); if (skid.length > 260) skid.shift(); }
   const nx = car.x + Math.cos(car.a) * car.v * dt, ny = car.y + Math.sin(car.a) * car.v * dt;
   const wall = B.find(b => Math.abs(nx - b.x) < b.w / 2 + 6 && ny > b.y - 18 && ny < b.y + 7);
@@ -214,7 +225,7 @@ function sign(b, t) {
 }
 // The car's own map, large while it scans.
 function scanMap(wide, reach) {
-  const w = Math.round(wide ? Math.min(vw * .48, 250) : vw - 16), h = Math.round(w * (wide ? .56 : .45)), x = wide ? vw - w - 10 : 8, y = wide ? 26 : Math.round(vh * .435);
+  const w = Math.round(wide ? Math.min(vw * .48, 250) : vw - 16), h = Math.round(wide ? w * .56 : Math.min(w * .7, free[1])), x = wide ? vw - w - 10 : 8, y = wide ? 26 : free[0]; if (h < 40) return;
   const px = mid.map(p => p[0]), py = mid.map(p => p[1]), l = Math.min(...px), r = Math.max(...px), o = Math.min(...py), u = Math.max(...py), k = Math.min((w - 24) / (r - l), (h - 24) / (u - o)), ox = x + (w - (r - l) * k) / 2 - l * k, oy = y + (h - (u - o) * k) / 2 - o * k;
   c.fillStyle = '#5fe0ff'; c.fillRect(x - 1, y - 1, w + 2, h + 2); c.fillStyle = '#090d28'; c.fillRect(x, y, w, h);
   c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
@@ -226,7 +237,7 @@ function scanMap(wide, reach) {
 }
 function paint(t, dt) {
   const wide = vw > 300, ox = wide ? vw * .14 : 0, oy = vh * (wide ? .17 : .1), dvOn = !manual && !goal, scanning = dvOn && scan.t < READY, reach = Math.min(1, scan.t / SCAN) ** 1.6 * scan.far;
-  cam.x += (car.x + Math.cos(car.a) * 22 - cam.x) * .09; cam.y += (car.y + Math.sin(car.a) * 22 - cam.y) * .09;
+  const lead = wide ? 22 : 14 + Math.abs(car.v) * .3; cam.x += (car.x + Math.cos(car.a) * lead - cam.x) * .09; cam.y += (car.y + Math.sin(car.a) * lead - cam.y) * .09;
   const fit = (v, m, s) => m <= s ? (m - s) / 2 : Math.max(0, Math.min(m - s, v));
   cam.l = Math.round(fit(cam.x - vw / 2 - ox, W, vw)); cam.t = Math.round(fit(cam.y - vh / 2 - oy, H, vh));
   c.imageSmoothingEnabled = false; c.fillStyle = '#16305a'; c.fillRect(0, 0, vw, vh); c.drawImage(bg, -cam.l, -cam.t);
